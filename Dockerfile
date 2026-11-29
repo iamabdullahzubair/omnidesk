@@ -2,7 +2,7 @@
 # OmniDesk - All-in-One Single Docker Container
 # Runs PostgreSQL + Node.js Backend + Nginx/React Frontend
 # ========================================================
-FROM node:20-bookworm-slim
+FROM node:24-bookworm-slim
 
 # Prevent interactive prompts during apt install
 ENV DEBIAN_FRONTEND=noninteractive
@@ -41,16 +41,12 @@ COPY backend/ ./
 COPY docker-entrypoint-allinone.sh /app/entrypoint.sh
 RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
 
-# 6. Default Environment Variables
+# 6. Non-secret default Environment Variables
+# Pass secrets (JWT_SECRET, DATABASE_URL, AGENT_INITIAL_PASSWORD, CLIENT_URL, etc.)
+# at runtime via ECS Task Definition / Secrets Manager or `docker run --env-file .env`.
 ENV PORT=5000 \
     NODE_ENV=production \
-    CLIENT_URL=http://localhost:5173 \
-    DATABASE_URL=postgresql://admin:admin123@localhost:5432/support_chat \
-    JWT_SECRET=super_secret_jwt_key_change_in_production_minimum_32_characters_long \
-    JWT_EXPIRES_IN=7d \
-    AGENT_EMAIL=agent@support.com \
-    AGENT_INITIAL_PASSWORD=AgentPassword123! \
-    AGENT_NAME="Alex Support"
+    JWT_EXPIRES_IN=7d
 
 # Expose Frontend (5173), Backend (5000), and PostgreSQL (5432)
 EXPOSE 5173 5000 5432
