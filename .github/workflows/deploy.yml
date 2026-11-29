@@ -40,6 +40,10 @@ jobs:
 
       - name: 4. Install & Test Backend
         working-directory: ./backend
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://test:test@localhost:5432/test
+          JWT_SECRET: test-jwt-secret-minimum-16-chars
         run: |
           npm ci
           npm test
