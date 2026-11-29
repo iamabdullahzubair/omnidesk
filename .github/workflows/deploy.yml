@@ -80,13 +80,12 @@ jobs:
     needs: ci-and-ghcr
     runs-on: ubuntu-latest
 
-    # Apne AWS resources ke exact naam yahan update karein:
     env:
-      ECR_REPOSITORY: omnidesk-app
-      ECS_CLUSTER: omnidesk-cluster
-      ECS_SERVICE: omnidesk-service
-      ECS_TASK_DEFINITION: omnidesk-task
-      CONTAINER_NAME: omnidesk-container
+      ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY }}
+      ECS_CLUSTER: ${{ secrets.ECS_CLUSTER }}
+      ECS_SERVICE: ${{ secrets.ECS_SERVICE }}
+      ECS_TASK_DEFINITION: ${{ secrets.ECS_TASK_DEFINITION }}
+      CONTAINER_NAME: ${{ secrets.CONTAINER_NAME }}
 
     steps:
       - name: 1. Checkout repository
